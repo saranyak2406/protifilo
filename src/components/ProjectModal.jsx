@@ -9,26 +9,33 @@ import {
   CheckCircle2, 
   Copy, 
   Check, 
-  Terminal,
-  Zap,
-  Building2,
-  AlertCircle,
-  Lightbulb,
-  UserCheck,
-  ShieldCheck,
-  Trophy
+  Terminal, 
+  Zap, 
+  Building2, 
+  AlertCircle, 
+  Lightbulb, 
+  UserCheck, 
+  ShieldCheck, 
+  Trophy, 
+  ArrowRight,
+  BookOpen,
+  Network
 } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 export default function ProjectModal({ project, onClose }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (project) {
+      trackEvent('project_view', project.id);
+    }
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [project, onClose]);
 
   if (!project) return null;
 
@@ -40,21 +47,30 @@ export default function ProjectModal({ project, onClose }) {
     }
   };
 
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'Live Application': return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+      case 'Enterprise Deployed': return 'bg-lavender-500/10 text-lavender-600 dark:text-lavender-400 border-lavender-500/30';
+      case 'Production System': return 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30';
+      default: return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30';
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Blurred Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity duration-300"
+        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300"
         onClick={onClose}
       ></div>
 
       {/* Modal Dialog Box */}
-      <div className="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto animate-fade-in">
+      <div className="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col my-auto animate-fade-in">
         
         {/* Modal Header */}
-        <div className="p-6 sm:p-7 border-b border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-4">
+        <div className="p-6 sm:p-7 border-b border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-4 bg-zinc-50/80 dark:bg-zinc-900/60">
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="px-2.5 py-0.5 rounded-full bg-lavender-500/10 text-lavender-600 dark:text-lavender-400 text-xs font-mono font-medium border border-lavender-500/20">
                 {project.category}
               </span>
@@ -62,6 +78,11 @@ export default function ProjectModal({ project, onClose }) {
                 <Building2 size={12} />
                 <span>{project.company}</span>
               </span>
+              {project.projectStatus && (
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-medium border ${getStatusColor(project.projectStatus)}`}>
+                  {project.projectStatus}
+                </span>
+              )}
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white">
               {project.title}
@@ -93,6 +114,29 @@ export default function ProjectModal({ project, onClose }) {
             </p>
           </div>
 
+          {/* Visual Architecture Diagram (New!) */}
+          {project.architectureSteps && (
+            <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-lavender-600 dark:text-lavender-400 text-xs font-semibold uppercase mb-3">
+                <Network size={15} />
+                <span>Visual Software Architecture Flow</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-center">
+                {project.architectureSteps.map((node, nIdx) => (
+                  <div key={nIdx} className="relative flex flex-col p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-sm text-center">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                      Step {nIdx + 1}: {node.step}
+                    </span>
+                    <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200 mt-1 leading-snug">
+                      {node.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Problem & Solution Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
@@ -119,7 +163,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Key Features List */}
           <div>
             <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">
-              Key Features
+              Key Features &amp; Functionalities
             </h4>
             <ul className="space-y-2">
               {project.features.map((feat, i) => (
@@ -131,18 +175,33 @@ export default function ProjectModal({ project, onClose }) {
             </ul>
           </div>
 
-          {/* Technical Architecture */}
-          {project.architecture && (
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
-              <div className="flex items-center gap-2 text-lavender-600 dark:text-lavender-400 text-xs font-semibold uppercase mb-1.5">
-                <Cpu size={14} />
-                <span>Technical Architecture</span>
+          {/* Frontend, Backend & Database Architecture */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">
+              Full Stack System Architecture
+            </h4>
+            
+            {project.frontendArchitecture && (
+              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-xs">
+                <strong className="text-cyan-600 dark:text-cyan-400 font-mono">Frontend: </strong>
+                <span className="text-zinc-700 dark:text-zinc-300">{project.frontendArchitecture}</span>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                {project.architecture}
-              </p>
-            </div>
-          )}
+            )}
+
+            {project.backendArchitecture && (
+              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-xs">
+                <strong className="text-emerald-600 dark:text-emerald-400 font-mono">Backend: </strong>
+                <span className="text-zinc-700 dark:text-zinc-300">{project.backendArchitecture}</span>
+              </div>
+            )}
+
+            {project.databaseArchitecture && (
+              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-xs">
+                <strong className="text-pastelPink-600 dark:text-pastelPink-400 font-mono">Database: </strong>
+                <span className="text-zinc-700 dark:text-zinc-300">{project.databaseArchitecture}</span>
+              </div>
+            )}
+          </div>
 
           {/* My Role & Contribution */}
           <div className="p-4 rounded-2xl bg-lavender-50/50 dark:bg-zinc-900/60 border border-lavender-200/60 dark:border-zinc-800">
@@ -168,6 +227,19 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
+          {/* Lessons Learned */}
+          {project.lessonsLearned && (
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-semibold uppercase mb-1.5">
+                <BookOpen size={14} />
+                <span>Lessons Learned</span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {project.lessonsLearned}
+              </p>
+            </div>
+          )}
+
           {/* Measurable Results */}
           {project.results && (
             <div className="p-4 rounded-2xl bg-emerald-50/50 dark:bg-zinc-900/60 border border-emerald-200/60 dark:border-zinc-800">
@@ -187,7 +259,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="flex items-center justify-between mb-2">
                 <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold flex items-center gap-1.5">
                   <Terminal size={14} />
-                  <span>Core Logic / Architecture</span>
+                  <span>Core Implementation Code</span>
                 </h4>
                 <button
                   onClick={handleCopyCode}

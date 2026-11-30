@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Footer() {
+export default function Footer({ onOpenAnalyticsModal }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -106,9 +106,20 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
           </p>
 
-          <p className="flex items-center gap-1">
-            Built with <span className="text-lavender-600 dark:text-lavender-400 font-medium">React.js &bull; Tailwind CSS &bull; Python Backend</span>
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="flex items-center gap-1">
+              Built with <span className="text-lavender-600 dark:text-lavender-400 font-medium">React.js &bull; Tailwind CSS &bull; Python Backend</span>
+            </p>
+            {onOpenAnalyticsModal && (
+              <button
+                onClick={onOpenAnalyticsModal}
+                className="text-[11px] font-mono text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 underline underline-offset-2 transition-colors"
+                title="View Private Telemetry"
+              >
+                Telemetry
+              </button>
+            )}
+          </div>
         </div>
 
       </div>

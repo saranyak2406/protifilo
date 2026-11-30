@@ -2,22 +2,25 @@ import React from 'react';
 import { 
   Layers, 
   Terminal, 
+  Network,
+  Database,
   Layout, 
-  Cpu, 
+  CheckCircle2, 
   Sparkles, 
-  ArrowRight,
-  CheckCircle2
+  Cpu
 } from 'lucide-react';
 import { valueCards } from '../data/portfolioData';
 
 export default function ValueProposition() {
   const getCardIcon = (id) => {
     switch (id) {
-      case 'fullstack': return <Layers size={24} className="text-lavender-500" />;
-      case 'backend': return <Terminal size={24} className="text-emerald-500" />;
-      case 'ui': return <Layout size={24} className="text-pastelPink-500" />;
-      case 'problem-solving': return <Cpu size={24} className="text-teal-500" />;
-      default: return <Sparkles size={24} className="text-lavender-500" />;
+      case 'fullstack': return <Layers size={22} className="text-lavender-500" />;
+      case 'backend': return <Terminal size={22} className="text-emerald-500" />;
+      case 'api': return <Network size={22} className="text-teal-500" />;
+      case 'database': return <Database size={22} className="text-pastelPink-500" />;
+      case 'frontend': return <Layout size={22} className="text-cyan-500" />;
+      case 'testing': return <CheckCircle2 size={22} className="text-emerald-500" />;
+      default: return <Sparkles size={22} className="text-lavender-500" />;
     }
   };
 
@@ -29,18 +32,18 @@ export default function ValueProposition() {
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender-500/10 border border-lavender-500/20 text-lavender-600 dark:text-lavender-400 text-xs font-semibold tracking-wide uppercase">
             <Sparkles size={13} />
-            <span>Core Strengths</span>
+            <span>Professional Value Highlights</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             What I Bring to the Table
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
-            A balanced engineering skill set combining frontend aesthetics, robust Python backends, and practical problem solving.
+            A balanced full-stack engineering skill set combining high-concurrency Python services, structured relational schemas, and responsive client interfaces.
           </p>
         </div>
 
-        {/* 4 Value Proposition Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 6 Value Proposition Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {valueCards.map((card, idx) => (
             <div
               key={card.id}
@@ -65,7 +68,7 @@ export default function ValueProposition() {
               </div>
 
               <div className="pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-zinc-500 dark:text-zinc-400 group-hover:text-lavender-600 dark:group-hover:text-lavender-400 transition-colors">
-                <span>Production Ready</span>
+                <span>Production Standard</span>
                 <CheckCircle2 size={15} className="text-emerald-500" />
               </div>
             </div>
@@ -76,4 +79,3 @@ export default function ValueProposition() {
     </section>
   );
 }
-

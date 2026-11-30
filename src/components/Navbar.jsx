@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ darkMode, setDarkMode }) {
+export default function Navbar({ darkMode, setDarkMode, onOpenRecruiterModal, onOpenResumeModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -117,15 +117,25 @@ export default function Navbar({ darkMode, setDarkMode }) {
               {darkMode ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} className="text-lavender-500" />}
             </button>
 
+            {/* Recruiter Quick View Trigger */}
+            {onOpenRecruiterModal && (
+              <button
+                onClick={onOpenRecruiterModal}
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors"
+                title="View Recruiter Executive Summary"
+              >
+                <span>Recruiter View</span>
+              </button>
+            )}
+
             {/* Download Resume Button */}
-            <a
-              href={personalInfo.resumePdf}
-              download="Saranya_Sree_Resume.pdf"
+            <button
+              onClick={onOpenResumeModal ? onOpenResumeModal : undefined}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-lavender-500 hover:text-lavender-600 dark:hover:text-lavender-400 shadow-sm transition-all"
             >
               <FileDown size={14} className="text-lavender-500" />
               <span>Resume</span>
-            </a>
+            </button>
 
             {/* Contact Button */}
             <a
@@ -176,14 +186,27 @@ export default function Navbar({ darkMode, setDarkMode }) {
           </div>
 
           <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-2">
-            <a
-              href={personalInfo.resumePdf}
-              download="Saranya_Sree_Resume.pdf"
+            {onOpenRecruiterModal && (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenRecruiterModal();
+                }}
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              >
+                <span>View Recruiter Profile</span>
+              </button>
+            )}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenResumeModal) onOpenResumeModal();
+              }}
               className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200"
             >
               <FileDown size={14} className="text-lavender-500" />
               <span>Download Resume</span>
-            </a>
+            </button>
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}

@@ -20,16 +20,20 @@ import {
   Briefcase,
   Send,
   User,
-  CheckCircle2
+  CheckCircle2,
+  Eye
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
+import RecruiterQuickViewModal from './RecruiterQuickViewModal';
 
-export default function Hero() {
+export default function Hero({ onOpenMeetingModal }) {
   const [activeTab, setActiveTab] = useState('fastapi');
   const [isRunning, setIsRunning] = useState(false);
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [showRecruiterModal, setShowRecruiterModal] = useState(false);
 
   // Rotating title typewriter effect
   useEffect(() => {
@@ -128,34 +132,49 @@ export function ModernInterface({ engineer }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Headline, Bio & CTAs */}
-          <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
+          <div className="lg:col-span-6 space-y-7 text-center lg:text-left">
             
-            {/* Small Availability Label from Prompt */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium backdrop-blur-md shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Open to Opportunities &bull; Full-Time &amp; Freelance</span>
+            {/* Availability Label & Recruiter Quick View Trigger */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium backdrop-blur-md shadow-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>Open to Opportunities &bull; Full-Time &amp; Freelance</span>
+              </div>
+
+              <button
+                onClick={() => setShowRecruiterModal(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender-500/10 hover:bg-lavender-500/20 text-lavender-600 dark:text-lavender-400 text-xs font-semibold border border-lavender-500/30 transition-all shadow-sm"
+              >
+                <Eye size={13} />
+                <span>View Recruiter Profile</span>
+              </button>
             </div>
 
-            {/* Main Headline */}
-            <div className="space-y-4">
+            {/* Main Headline & Dynamic Titles */}
+            <div className="space-y-3.5">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
                 {personalInfo.heroHeading}
               </h1>
               
               {/* Animated Rotating Professional Title */}
-              <div className="h-9 flex items-center justify-center lg:justify-start">
+              <div className="h-8 flex items-center justify-center lg:justify-start">
                 <span className="text-xl sm:text-2xl font-bold text-lavender-600 dark:text-lavender-400 font-mono">
                   {displayedText}
                 </span>
                 <span className="w-0.5 h-6 bg-lavender-500 dark:bg-lavender-400 ml-1 animate-pulse"></span>
               </div>
 
-              {/* Supporting Text from Prompt */}
-              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
-                "{personalInfo.supportingText}"
+              {/* Master Prompt Headline */}
+              <h2 className="text-lg sm:text-xl font-bold text-zinc-800 dark:text-zinc-200">
+                "{personalInfo.headline}"
+              </h2>
+
+              {/* Supporting Text */}
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
+                {personalInfo.supportingText}
               </p>
             </div>
 
@@ -175,36 +194,44 @@ export function ModernInterface({ engineer }) {
               </div>
             </div>
 
-            {/* Action Buttons: View My Work, Download Resume, Let's Connect */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            {/* Action Buttons: View My Projects, Download Resume, Hire Me, Contact Me */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
               >
-                <span>View My Work</span>
-                <ArrowRight size={16} />
+                <span>View My Projects</span>
+                <ArrowRight size={15} />
               </a>
 
               <a
                 href={personalInfo.resumePdf}
                 download="Saranya_Sree_Resume.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold text-sm border border-zinc-300 dark:border-zinc-800 hover:border-lavender-500 hover:bg-lavender-50/50 dark:hover:bg-zinc-800/80 hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all duration-200"
+                onClick={() => trackEvent('resume_download', 'Hero Resume Download')}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold text-xs sm:text-sm border border-zinc-300 dark:border-zinc-800 hover:border-lavender-500 hover:bg-lavender-50/50 dark:hover:bg-zinc-800/80 hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all duration-200"
               >
-                <FileDown size={16} className="text-lavender-500 dark:text-lavender-400" />
+                <FileDown size={15} className="text-lavender-500 dark:text-lavender-400" />
                 <span>Download Resume</span>
               </a>
 
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-transparent text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 dark:hover:text-emerald-400 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-200"
+                href="#hire-me"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-lavender-600 hover:bg-lavender-500 text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
-                <Send size={14} />
-                <span>Let's Connect</span>
+                <Sparkles size={14} />
+                <span>Hire Me</span>
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-transparent text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 dark:hover:text-emerald-400 text-xs sm:text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-200"
+              >
+                <span>Contact Me</span>
               </a>
             </div>
 
             {/* Verified Social Links Row */}
-            <div className="flex items-center justify-center lg:justify-start gap-4 pt-3 border-t border-zinc-200 dark:border-zinc-800/60">
+            <div className="flex items-center justify-center lg:justify-start gap-4 pt-2 border-t border-zinc-200 dark:border-zinc-800/60">
               <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Connect:</span>
               <a
                 href={personalInfo.linkedin}
@@ -331,7 +358,7 @@ export function ModernInterface({ engineer }) {
               </div>
 
               {/* Code Area */}
-              <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto min-h-[200px]">
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto min-h-[190px]">
                 <pre className="text-zinc-300 leading-relaxed">
                   <code>{codeSnippets[activeTab]}</code>
                 </pre>
@@ -356,7 +383,7 @@ export function ModernInterface({ engineer }) {
               </div>
 
               {/* Live Output Drawer */}
-              <div className="px-4 py-2.5 bg-black/90 border-t border-zinc-800 font-mono text-[11px] text-zinc-400 max-h-24 overflow-y-auto space-y-1">
+              <div className="px-4 py-2 bg-black/90 border-t border-zinc-800 font-mono text-[11px] text-zinc-400 max-h-20 overflow-y-auto space-y-1">
                 {outputLogs.map((log, i) => (
                   <div key={i} className="flex items-start gap-1.5">
                     <span className="text-emerald-500">&gt;</span>
@@ -371,6 +398,13 @@ export function ModernInterface({ engineer }) {
 
         </div>
       </div>
+
+      {/* Recruiter Quick View Modal */}
+      <RecruiterQuickViewModal
+        isOpen={showRecruiterModal}
+        onClose={() => setShowRecruiterModal(false)}
+        onOpenMeeting={onOpenMeetingModal}
+      />
     </section>
   );
 }

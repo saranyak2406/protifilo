@@ -17,13 +17,16 @@ import {
   Terminal,
   ArrowRight,
   CheckCircle2,
-  Filter
+  Filter,
+  Search
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
+import { trackEvent } from '../utils/analytics';
 
 export default function Projects() {
   const [selectedFilter, setSelectedFilter] = useState('All Projects');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeProject, setActiveProject] = useState(null);
 
   const filterOptions = [
@@ -42,14 +45,31 @@ export default function Projects() {
       case 'ai-timetable-generator': return <CalendarClock size={20} className="text-emerald-500" />;
       case 'mca-cricket': return <Trophy size={20} className="text-amber-500" />;
       case 'smart-qr-equipment-management': return <QrCode size={20} className="text-teal-500" />;
-      case 'we-care-for-you': return <HeartHandshake size={20} className="text-lavender-500" />;
+      case 'manchipanulu-seva': return <HeartHandshake size={20} className="text-emerald-500" />;
       default: return <Code2 size={20} className="text-emerald-500" />;
     }
   };
 
+  const getStatusBadge = (status) => {
+    switch (status) {
+      case 'Live Application':
+        return <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Live App</span>;
+      case 'Enterprise Deployed':
+        return <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-lavender-500/10 text-lavender-600 dark:text-lavender-400 border border-lavender-500/30">Enterprise</span>;
+      case 'Production System':
+        return <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/30">Production</span>;
+      default:
+        return <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">Research</span>;
+    }
+  };
+
   const filteredProjects = projectsData.filter((p) => {
-    if (selectedFilter === 'All Projects') return true;
-    return p.filterTags && p.filterTags.includes(selectedFilter);
+    const matchesFilter = selectedFilter === 'All Projects' || (p.filterTags && p.filterTags.includes(selectedFilter));
+    const matchesSearch = 
+      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesFilter && matchesSearch;
   });
 
   return (
@@ -60,24 +80,25 @@ export default function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pastelPink-500/10 border border-pastelPink-500/20 text-pastelPink-600 dark:text-pastelPink-400 text-xs font-semibold tracking-wide uppercase">
             <Sparkles size={13} />
-            <span>Featured Portfolio</span>
+            <span>Featured Case Studies</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Featured Projects
+            Engineering Projects &amp; Case Studies
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
             A comprehensive showcase of real-world AI platforms, constraint-solving algorithms, QR asset management, and full-stack web applications.
           </p>
         </div>
 
-        {/* 6 Category Filter Pills from Prompt */}
-        <div className="flex justify-center mb-12">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-white dark:bg-zinc-900 p-1.5 rounded-2xl sm:rounded-full border border-zinc-200 dark:border-zinc-800 shadow-sm max-w-3xl">
+        {/* Filter Tabs & Search Controls */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12">
+          {/* 6 Category Filter Pills from Prompt */}
+          <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-zinc-900 p-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm w-full md:w-auto">
             {filterOptions.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setSelectedFilter(tab)}
-                className={`px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
                   selectedFilter === tab
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold shadow-sm'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -86,6 +107,18 @@ export default function Projects() {
                 {tab}
               </button>
             ))}
+          </div>
+
+          {/* Quick Search Bar */}
+          <div className="relative w-full md:w-64">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+            <input
+              type="text"
+              placeholder="Search projects by tech/title..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-lavender-500 transition-colors shadow-sm"
+            />
           </div>
         </div>
 
@@ -105,9 +138,7 @@ export default function Projects() {
                     <Building2 size={13} />
                     <span>{project.company}</span>
                   </div>
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
-                    {project.category}
-                  </span>
+                  {getStatusBadge(project.projectStatus)}
                 </div>
 
                 {/* Title & Icon */}
@@ -164,11 +195,14 @@ export default function Projects() {
               {/* Card Footer: View Details, Live Demo, GitHub */}
               <div className="p-5 bg-zinc-50 dark:bg-zinc-950/70 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
                 <button
-                  onClick={() => setActiveProject(project)}
+                  onClick={() => {
+                    setActiveProject(project);
+                    trackEvent('project_view', project.id);
+                  }}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold hover:bg-lavender-600 dark:hover:bg-lavender-400 dark:hover:text-zinc-950 transition-colors shadow-sm"
                 >
                   <Eye size={13} />
-                  <span>View Details</span>
+                  <span>Case Study</span>
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -196,7 +230,7 @@ export default function Projects() {
                     </a>
                   ) : (
                     <span className="text-[11px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800" title="Production System">
-                      Enterprise Verified
+                      {project.projectStatus || 'Verified'}
                     </span>
                   )}
                 </div>
@@ -205,6 +239,12 @@ export default function Projects() {
             </div>
           ))}
         </div>
+
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-16 text-zinc-500">
+            <p className="text-sm">No projects found matching "{searchQuery}". Try selecting "All Projects".</p>
+          </div>
+        )}
 
       </div>
 
