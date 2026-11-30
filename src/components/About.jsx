@@ -10,7 +10,9 @@ import {
   Layers,
   CheckCircle2,
   Terminal,
-  Database
+  Database,
+  Compass,
+  Target
 } from 'lucide-react';
 import { personalInfo, aboutCards } from '../data/portfolioData';
 
@@ -33,13 +35,13 @@ export default function About() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender-500/10 border border-lavender-500/20 text-lavender-600 dark:text-lavender-400 text-xs font-semibold tracking-wide uppercase">
             <Sparkles size={13} />
-            <span>About Me</span>
+            <span>Profile &amp; Vision</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Engineering Thoughtful Digital Solutions.
+            {personalInfo.aboutHeading}
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Bridging technical excellence in Python and modern frontend design to build reliable software products.
+            Bridging technical excellence in Python and modern frontend design to build reliable, scalable software products.
           </p>
         </div>
 
@@ -63,17 +65,41 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Exact Prompt Paragraph */}
+              {/* Exact Prompt Paragraphs */}
               <div className="prose dark:prose-invert max-w-none text-zinc-700 dark:text-zinc-300 leading-relaxed space-y-4 text-base">
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100 border-l-2 border-lavender-500 pl-4 py-1 italic bg-lavender-50/40 dark:bg-zinc-950/40 rounded-r-xl">
-                  "{personalInfo.aboutText}"
+                  "I'm a Computer Science and Engineering graduate and Full Stack Python Developer interested in building modern web applications and intelligent digital solutions."
                 </p>
                 <p>
-                  With verified development experience at <strong>Lomaa IT Solutions</strong> and <strong>GrapleSoft</strong>, I build scalable end-to-end applications that merge high-concurrency <strong>FastAPI / Python</strong> backends with fluid, accessible <strong>React.js</strong> interfaces.
+                  I enjoy working across the development lifecycle, from designing user interfaces and developing backend APIs to integrating databases and testing application functionality.
                 </p>
                 <p>
-                  My work spans real-world challenges: from AI-driven itinerary engines and dermatological computer vision models to asset QR matrix management and academic timetable constraint solvers.
+                  I continuously explore new technologies and enjoy solving practical problems through software development. With verified industry experience at <strong>Lomaa IT Solutions</strong> and <strong>GrapleSoft</strong>, I build software that meets demanding performance and usability standards.
                 </p>
+              </div>
+
+              {/* Profile Details List (Education, Role, Interests, Experience, Career) */}
+              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5 text-xs sm:text-sm">
+                <div className="flex items-start gap-2">
+                  <strong className="text-zinc-900 dark:text-white min-w-[140px] font-semibold">Education:</strong>
+                  <span className="text-zinc-600 dark:text-zinc-400">B.Tech – Computer Science and Engineering (2026, 8.62 CGPA)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <strong className="text-zinc-900 dark:text-white min-w-[140px] font-semibold">Professional Role:</strong>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">Full Stack Python Developer</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <strong className="text-zinc-900 dark:text-white min-w-[140px] font-semibold">Technical Interests:</strong>
+                  <span className="text-zinc-600 dark:text-zinc-400">Full-Stack Web Engineering, FastAPI Microservices, PostgreSQL, Applied AI &amp; Computer Vision</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <strong className="text-zinc-900 dark:text-white min-w-[140px] font-semibold">Development Exp:</strong>
+                  <span className="text-zinc-600 dark:text-zinc-400">1 Year Verified Experience (Lomaa IT Solutions &amp; GrapleSoft)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <strong className="text-zinc-900 dark:text-white min-w-[140px] font-semibold">Career Interests:</strong>
+                  <span className="text-lavender-600 dark:text-lavender-400 font-medium">Full-Time Software Engineering Roles &amp; High-Impact Client Projects</span>
+                </div>
               </div>
             </div>
 

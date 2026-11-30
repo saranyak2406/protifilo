@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ValueProposition from './components/ValueProposition';
 import About from './components/About';
 import Skills from './components/Skills';
-import WebDevelopment from './components/WebDevelopment';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import DevelopmentJourney from './components/DevelopmentJourney';
 import Education from './components/Education';
 import ResumeSection from './components/ResumeSection';
+import ServicesSection from './components/ServicesSection';
+import TestimonialsSection from './components/TestimonialsSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -15,7 +18,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('theme');
     if (saved) return saved === 'dark';
-    return true; // Default dark Apple style
+    return true; // Default dark Apple/Linear style
   });
 
   useEffect(() => {
@@ -32,8 +35,8 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className={`min-h-screen selection:bg-emerald-500/30 selection:text-emerald-300 ${
-      darkMode ? 'bg-zinc-950 text-zinc-100' : 'bg-[#fafafa] text-zinc-900'
+    <div className={`min-h-screen selection:bg-lavender-500/30 selection:text-lavender-900 dark:selection:text-lavender-200 ${
+      darkMode ? 'bg-zinc-950 text-zinc-100' : 'bg-[#fafbfc] text-zinc-900'
     } transition-colors duration-300 font-sans`}>
       
       {/* Sticky Navigation Bar */}
@@ -41,31 +44,40 @@ export default function App() {
 
       {/* Main Sections */}
       <main>
-        {/* 1. Hero Section */}
+        {/* 1. Hero Section – Strong First Impression */}
         <Hero />
 
-        {/* 2. About Me */}
+        {/* 2. Professional Value – What I Bring to the Table */}
+        <ValueProposition />
+
+        {/* 3. About Me – More About Me */}
         <About />
 
-        {/* 3. Skills */}
+        {/* 4. Technical Skills */}
         <Skills />
 
-        {/* 3.5. Web Development Specialties */}
-        <WebDevelopment />
-
-        {/* 4. Experience */}
+        {/* 5. Professional Experience */}
         <Experience />
 
-        {/* 5. Projects */}
+        {/* 6. Featured Projects – Most Important Section */}
         <Projects />
 
-        {/* 6. Education */}
+        {/* 7. My Development Journey */}
+        <DevelopmentJourney />
+
+        {/* 8. Education & Certifications */}
         <Education />
 
-        {/* 7. Resume Download */}
+        {/* 9. Resume Section – Want to Know More About My Experience? */}
         <ResumeSection />
 
-        {/* 8. Contact */}
+        {/* 10. Freelancing and Services – What I Can Build for You */}
+        <ServicesSection />
+
+        {/* 11. Testimonials & Recommendations */}
+        <TestimonialsSection />
+
+        {/* 12. Contact */}
         <Contact />
       </main>
 
@@ -74,4 +86,3 @@ export default function App() {
     </div>
   );
 }
-

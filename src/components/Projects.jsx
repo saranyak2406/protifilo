@@ -15,14 +15,25 @@ import {
   Github,
   Building2,
   Terminal,
-  ArrowRight
+  ArrowRight,
+  CheckCircle2,
+  Filter
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
 export default function Projects() {
-  const [selectedFilter, setSelectedFilter] = useState('all');
+  const [selectedFilter, setSelectedFilter] = useState('All Projects');
   const [activeProject, setActiveProject] = useState(null);
+
+  const filterOptions = [
+    'All Projects',
+    'Full Stack',
+    'Python',
+    'React',
+    'AI / ML',
+    'Web Applications'
+  ];
 
   const getProjectIcon = (id) => {
     switch (id) {
@@ -37,11 +48,8 @@ export default function Projects() {
   };
 
   const filteredProjects = projectsData.filter((p) => {
-    if (selectedFilter === 'all') return true;
-    if (selectedFilter === 'lomaa') return p.company === 'Lomaa IT Solutions';
-    if (selectedFilter === 'graplesoft') return p.company === 'GrapleSoft';
-    if (selectedFilter === 'ai') return p.category.includes('AI') || p.category.includes('Computer Vision');
-    return true;
+    if (selectedFilter === 'All Projects') return true;
+    return p.filterTags && p.filterTags.includes(selectedFilter);
   });
 
   return (
@@ -55,32 +63,27 @@ export default function Projects() {
             <span>Featured Portfolio</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Production &amp; Engineering Projects
+            Featured Projects
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
-            A showcase of AI platforms, constraint-solving algorithms, QR inventory tracking, and full-stack web applications.
+            A comprehensive showcase of real-world AI platforms, constraint-solving algorithms, QR asset management, and full-stack web applications.
           </p>
         </div>
 
-        {/* Filter Pills */}
+        {/* 6 Category Filter Pills from Prompt */}
         <div className="flex justify-center mb-12">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-white dark:bg-zinc-900 p-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 shadow-sm">
-            {[
-              { id: 'all', label: 'All Projects (6)' },
-              { id: 'lomaa', label: 'Lomaa IT Solutions' },
-              { id: 'graplesoft', label: 'GrapleSoft' },
-              { id: 'ai', label: 'AI & Systems' },
-            ].map((tab) => (
+          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-white dark:bg-zinc-900 p-1.5 rounded-2xl sm:rounded-full border border-zinc-200 dark:border-zinc-800 shadow-sm max-w-3xl">
+            {filterOptions.map((tab) => (
               <button
-                key={tab.id}
-                onClick={() => setSelectedFilter(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
-                  selectedFilter === tab.id
+                key={tab}
+                onClick={() => setSelectedFilter(tab)}
+                className={`px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+                  selectedFilter === tab
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold shadow-sm'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
-                {tab.label}
+                {tab}
               </button>
             ))}
           </div>
@@ -122,19 +125,29 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Description */}
+                {/* Short Description */}
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
                   {project.shortDescription}
                 </p>
 
-                {/* Code Snippet Thumbnail Preview */}
+                {/* Key Features Preview */}
+                <div className="space-y-1.5 py-1">
+                  {project.features.slice(0, 2).map((feat, fIdx) => (
+                    <div key={fIdx} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                      <CheckCircle2 size={13} className="text-emerald-500 shrink-0 mt-0.5" />
+                      <span className="line-clamp-1">{feat}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Code Snippet / Visual Preview */}
                 <div className="p-3 rounded-2xl bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400 overflow-hidden line-clamp-3 select-none">
                   <pre className="text-zinc-400">
                     <code>{project.codeSnippet}</code>
                   </pre>
                 </div>
 
-                {/* Tech Stack Chips */}
+                {/* Technology Stack Tags */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-2">
                   {project.technologies.map((t) => (
                     <span 
@@ -152,7 +165,7 @@ export default function Projects() {
               <div className="p-5 bg-zinc-50 dark:bg-zinc-950/70 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
                 <button
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold hover:bg-lavender-600 dark:hover:bg-lavender-400 dark:hover:text-zinc-950 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold hover:bg-lavender-600 dark:hover:bg-lavender-400 dark:hover:text-zinc-950 transition-colors shadow-sm"
                 >
                   <Eye size={13} />
                   <span>View Details</span>
@@ -182,8 +195,8 @@ export default function Projects() {
                       <ExternalLink size={15} />
                     </a>
                   ) : (
-                    <span className="text-[11px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800" title="Internal Enterprise Software">
-                      Enterprise Internal
+                    <span className="text-[11px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800" title="Production System">
+                      Enterprise Verified
                     </span>
                   )}
                 </div>

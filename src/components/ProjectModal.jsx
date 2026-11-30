@@ -14,7 +14,9 @@ import {
   Building2,
   AlertCircle,
   Lightbulb,
-  UserCheck
+  UserCheck,
+  ShieldCheck,
+  Trophy
 } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
@@ -42,7 +44,7 @@ export default function ProjectModal({ project, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Blurred Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"
+        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity duration-300"
         onClick={onClose}
       ></div>
 
@@ -114,7 +116,7 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Features List */}
+          {/* Key Features List */}
           <div>
             <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">
               Key Features
@@ -129,24 +131,63 @@ export default function ProjectModal({ project, onClose }) {
             </ul>
           </div>
 
-          {/* My Contribution */}
+          {/* Technical Architecture */}
+          {project.architecture && (
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-lavender-600 dark:text-lavender-400 text-xs font-semibold uppercase mb-1.5">
+                <Cpu size={14} />
+                <span>Technical Architecture</span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {project.architecture}
+              </p>
+            </div>
+          )}
+
+          {/* My Role & Contribution */}
           <div className="p-4 rounded-2xl bg-lavender-50/50 dark:bg-zinc-900/60 border border-lavender-200/60 dark:border-zinc-800">
             <div className="flex items-center gap-2 text-lavender-600 dark:text-lavender-400 text-xs font-semibold uppercase mb-1.5">
               <UserCheck size={14} />
-              <span>My Engineering Contribution</span>
+              <span>My Role &amp; Contribution ({project.myRole || 'Developer'})</span>
             </div>
             <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
               {project.myContribution}
             </p>
           </div>
 
-          {/* Code Snippet */}
+          {/* Challenges & Solutions */}
+          {project.challengesAndSolutions && (
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400 text-xs font-semibold uppercase mb-1.5">
+                <ShieldCheck size={14} />
+                <span>Challenges &amp; Solutions</span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {project.challengesAndSolutions}
+              </p>
+            </div>
+          )}
+
+          {/* Measurable Results */}
+          {project.results && (
+            <div className="p-4 rounded-2xl bg-emerald-50/50 dark:bg-zinc-900/60 border border-emerald-200/60 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase mb-1.5">
+                <Trophy size={14} />
+                <span>Impact &amp; Results</span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {project.results}
+              </p>
+            </div>
+          )}
+
+          {/* Code Architecture Logic */}
           {project.codeSnippet && (
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold flex items-center gap-1.5">
                   <Terminal size={14} />
-                  <span>Core Architecture Logic</span>
+                  <span>Core Logic / Architecture</span>
                 </h4>
                 <button
                   onClick={handleCopyCode}
@@ -164,7 +205,7 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          {/* Tech Stack Chips */}
+          {/* Technologies & Libraries */}
           <div>
             <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">
               Technologies &amp; Libraries

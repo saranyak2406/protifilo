@@ -17,7 +17,8 @@ import {
   Linkedin,
   MapPin,
   Calendar,
-  Briefcase
+  Briefcase,
+  Send
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -31,15 +32,14 @@ export default function Hero() {
   // Rotating title typewriter effect
   useEffect(() => {
     const fullText = personalInfo.rotatingTitles[currentTitleIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
+    const typingSpeed = isDeleting ? 35 : 75;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
         if (displayedText.length < fullText.length) {
           setDisplayedText(fullText.substring(0, displayedText.length + 1));
         } else {
-          // Pause before deleting
-          setTimeout(() => setIsDeleting(true), 1800);
+          setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
         if (displayedText.length > 0) {
@@ -71,11 +71,11 @@ export default function Hero() {
         `RESPONSE: Ready to engineer intelligent, scalable digital solutions.`
       ]);
       setIsRunning(false);
-    }, 600);
+    }, 550);
   };
 
   const codeSnippets = {
-    fastapi: `# FastAPI Microservice - Saranya Sree
+    fastapi: `# FastAPI Microservice - K. Saranya Sree
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -85,22 +85,22 @@ class Profile(BaseModel):
     name: str = "K. Saranya Sree"
     role: str = "Full Stack Python Developer"
     experience: str = "1 Year @ Lomaa IT Solutions & GrapleSoft"
-    stack: list[str] = ["Python", "FastAPI", "React.js", "PostgreSQL"]
+    stack: list[str] = ["Python", "FastAPI", "React.js", "PostgreSQL", "MySQL"]
 
 @app.get("/api/v1/developer/saranya", response_model=Profile)
 async def get_developer_profile():
     return Profile()`,
 
-    react: `// React UI Architecture - Linear Aesthetic
+    react: `// React UI Architecture - Apple & Linear Aesthetic
 import React from 'react';
 
 export function ModernInterface({ engineer }) {
   return (
     <div className="backdrop-blur-xl bg-white/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6">
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+      <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
         Hi, I'm {engineer.name}
       </h1>
-      <p className="text-lavender-500 dark:text-lavender-400 font-mono text-sm mt-1">
+      <p className="text-lavender-600 dark:text-lavender-400 font-mono text-sm mt-1">
         Building intelligent digital solutions with clean code.
       </p>
     </div>
@@ -112,7 +112,7 @@ export function ModernInterface({ engineer }) {
 [✓] Databases: PostgreSQL & MySQL Connected
 [✓] Frontend: React.js + Tailwind CSS
 [✓] Testing: Playwright Automated E2E Suite
-[✓] Status: Ready for full-time opportunities`
+[✓] Status: Ready for full-time & freelance opportunities`
   };
 
   return (
@@ -128,22 +128,22 @@ export function ModernInterface({ engineer }) {
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
             
-            {/* Status Pill */}
+            {/* Small Availability Label */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium backdrop-blur-md shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Available for Full-Time Roles &bull; Lomaa IT Solutions Alum</span>
+              <span>Open to Opportunities &bull; Full-Time &amp; Freelance</span>
             </div>
 
             {/* Main Headline */}
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-teal-400 to-lavender-500">{personalInfo.name}</span>.
+                {personalInfo.heroHeading}
               </h1>
               
-              {/* Animated Rotating Subtitle */}
+              {/* Animated Rotating Professional Title */}
               <div className="h-9 flex items-center justify-center lg:justify-start">
                 <span className="text-xl sm:text-2xl font-bold text-lavender-600 dark:text-lavender-400 font-mono">
                   {displayedText}
@@ -151,18 +151,13 @@ export function ModernInterface({ engineer }) {
                 <span className="w-0.5 h-6 bg-lavender-500 dark:bg-lavender-400 ml-1 animate-pulse"></span>
               </div>
 
-              {/* Tagline */}
-              <p className="text-base sm:text-lg font-medium text-zinc-800 dark:text-zinc-200">
-                {personalInfo.tagline}
-              </p>
-
-              {/* Exact Prompt Intro */}
-              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {personalInfo.intro}
+              {/* Supporting Text from Prompt */}
+              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
+                "{personalInfo.supportingText}"
               </p>
             </div>
 
-            {/* Quick Badges: Education, Experience & Stack */}
+            {/* Quick Experience, Degree & College Chips */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs text-zinc-700 dark:text-zinc-300">
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm">
                 <Briefcase size={13} className="text-emerald-500" />
@@ -178,13 +173,13 @@ export function ModernInterface({ engineer }) {
               </div>
             </div>
 
-            {/* Action Buttons: View My Projects, Download Resume, Contact Me */}
+            {/* Action Buttons: View My Work, Download Resume, Let's Connect */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
               >
-                <span>View My Projects</span>
+                <span>View My Work</span>
                 <ArrowRight size={16} />
               </a>
 
@@ -201,7 +196,8 @@ export function ModernInterface({ engineer }) {
                 href="#contact"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-transparent text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 dark:hover:text-emerald-400 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-200"
               >
-                <span>Contact Me</span>
+                <Send size={14} />
+                <span>Let's Connect</span>
               </a>
             </div>
 
@@ -240,7 +236,7 @@ export function ModernInterface({ engineer }) {
 
           </div>
 
-          {/* Right Column: Apple & Stripe Inspired Interactive Terminal */}
+          {/* Right Column: Professional Visual & Interactive Developer Terminal */}
           <div className="lg:col-span-6 relative">
             
             {/* Window Container */}
@@ -327,13 +323,13 @@ export function ModernInterface({ engineer }) {
 
             </div>
 
-            {/* Floating Linear / Apple Glassmorphic Badges */}
+            {/* Floating Glassmorphic Badges */}
             <div className="absolute -bottom-5 -left-3 sm:left-4 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-xl flex items-center gap-3 hidden sm:flex">
               <div className="w-9 h-9 rounded-xl bg-lavender-500/20 text-lavender-600 dark:text-lavender-400 flex items-center justify-center font-bold">
                 <Cpu size={18} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Full-Stack Python &amp; React</p>
+                <p className="text-xs font-semibold text-zinc-900 dark:text-white">Full-Stack Python &amp; React</p>
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400">FastAPI, Microservices &amp; Modern UI</p>
               </div>
             </div>
@@ -343,7 +339,7 @@ export function ModernInterface({ engineer }) {
                 <ShieldCheck size={18} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">1 Year Verified Experience</p>
+                <p className="text-xs font-semibold text-zinc-900 dark:text-white">1 Year Verified Experience</p>
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Lomaa IT Solutions &amp; GrapleSoft</p>
               </div>
             </div>

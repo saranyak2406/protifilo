@@ -17,7 +17,8 @@ import {
   Laptop,
   Network,
   Check,
-  CheckCheck
+  CheckCheck,
+  Bug
 } from 'lucide-react';
 import { skillCategories } from '../data/portfolioData';
 
@@ -30,16 +31,16 @@ export default function Skills() {
       case 'frontend': return <Layout size={20} className="text-lavender-500" />;
       case 'backend': return <Terminal size={20} className="text-emerald-500" />;
       case 'database': return <Database size={20} className="text-pastelPink-500" />;
+      case 'testing': return <CheckCheck size={20} className="text-teal-500" />;
       case 'tools': return <Wrench size={20} className="text-lavender-500" />;
-      case 'testing': return <CheckCircle2 size={20} className="text-emerald-500" />;
       default: return <Cpu size={20} className="text-lavender-500" />;
     }
   };
 
   const getSkillIcon = (name) => {
     switch (name) {
-      case 'HTML': return <Layout size={18} className="text-orange-500" />;
-      case 'CSS': return <Layout size={18} className="text-blue-500" />;
+      case 'HTML5': return <Layout size={18} className="text-orange-500" />;
+      case 'CSS3': return <Layout size={18} className="text-blue-500" />;
       case 'JavaScript': return <FileCode size={18} className="text-amber-500" />;
       case 'React.js': return <Code2 size={18} className="text-cyan-500" />;
       case 'Tailwind CSS': return <Layers size={18} className="text-teal-500" />;
@@ -47,14 +48,16 @@ export default function Skills() {
       case 'FastAPI': return <Cpu size={18} className="text-emerald-600 dark:text-emerald-400" />;
       case 'Node.js': return <Server size={18} className="text-green-600 dark:text-green-400" />;
       case 'Express.js': return <Server size={18} className="text-zinc-600 dark:text-zinc-300" />;
-      case 'REST APIs': return <Network size={18} className="text-lavender-500" />;
+      case 'REST API Development': return <Network size={18} className="text-lavender-500" />;
       case 'PostgreSQL': return <Database size={18} className="text-indigo-500" />;
       case 'MySQL': return <Database size={18} className="text-blue-600 dark:text-blue-400" />;
+      case 'Playwright': return <CheckCheck size={18} className="text-emerald-500" />;
+      case 'Manual Testing': return <CheckCircle2 size={18} className="text-teal-500" />;
+      case 'Debugging': return <Bug size={18} className="text-pastelPink-500" />;
       case 'Git': return <GitBranch size={18} className="text-rose-500" />;
       case 'GitHub': return <GitBranch size={18} className="text-zinc-800 dark:text-zinc-200" />;
       case 'VS Code': return <Laptop size={18} className="text-blue-500" />;
       case 'Postman': return <Send size={18} className="text-orange-500" />;
-      case 'Playwright': return <CheckCheck size={18} className="text-emerald-500" />;
       default: return <Code2 size={18} className="text-lavender-500" />;
     }
   };
@@ -79,13 +82,13 @@ export default function Skills() {
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold tracking-wide uppercase">
             <Cpu size={13} />
-            <span>Technical Skills</span>
+            <span>Technical Capabilities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Core Technical Capabilities
+            Technical Skills
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
-            A comprehensive, verified technology stack spanning modern frontend interfaces, high-throughput Python backends, databases, and testing suites.
+            A verified technology stack spanning modern frontend interfaces, high-concurrency Python backends, databases, and testing suites.
           </p>
         </div>
 
@@ -190,7 +193,7 @@ export default function Skills() {
         {/* Highlighted Stack Summary Banner */}
         <div className="mt-12 p-6 rounded-3xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 shadow-sm text-center">
           <p className="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold mb-3">
-            Primary Production Tech Stack
+            Core Production Tech Stack
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {[
@@ -202,8 +205,10 @@ export default function Skills() {
               "MySQL",
               "Node.js",
               "Express.js",
-              "REST APIs",
+              "REST API Development",
               "Playwright",
+              "Manual Testing",
+              "Debugging",
               "Git & GitHub",
               "VS Code",
               "Postman"

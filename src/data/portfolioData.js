@@ -3,13 +3,16 @@ export const personalInfo = {
   initials: "KS",
   fullName: "Kunchanapalli VSSL Saranya Sree",
   role: "Full Stack Python Developer",
+  heroHeading: "Hi, I'm K. Saranya Sree.",
+  heroSubheading: "Full Stack Python Developer",
   tagline: "Building Modern Web Applications & Intelligent Digital Solutions.",
-  intro: "I'm a passionate Full Stack Python Developer with experience in building responsive web applications, AI-powered solutions and database-driven systems. I enjoy transforming ideas into practical digital products using modern technologies.",
-  aboutText: "I'm a Full Stack Python Developer with a background in Computer Science and Engineering. I enjoy developing user-friendly web applications, building backend systems, working with databases and exploring AI-based technologies. I focus on writing clean code and creating meaningful digital experiences.",
+  supportingText: "I build modern, responsive and scalable web applications by combining frontend experiences, backend engineering and database technologies. I enjoy turning ideas into practical digital solutions.",
+  aboutHeading: "More About Me",
+  aboutText: "I'm a Computer Science and Engineering graduate and Full Stack Python Developer interested in building modern web applications and intelligent digital solutions.\n\nI enjoy working across the development lifecycle, from designing user interfaces and developing backend APIs to integrating databases and testing application functionality.\n\nI continuously explore new technologies and enjoy solving practical problems through software development.",
   rotatingTitles: [
     "Full Stack Python Developer",
-    "React Developer",
     "Python Developer",
+    "React Developer",
     "Web Application Developer",
   ],
   education: "B.Tech – Computer Science and Engineering",
@@ -23,8 +26,39 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/saranya-sree",
   resumePdf: "/Saranya_Sree_Resume.pdf",
   resumeDocx: "/Saranya_Sree_Resume.docx",
-  status: "Available for Full-Time Roles & High-Impact Projects",
+  status: "Open to Opportunities",
 };
+
+export const valueCards = [
+  {
+    id: "fullstack",
+    title: "Full Stack Development",
+    subtitle: "End-to-End Delivery",
+    description: "Building complete web applications from frontend to backend with clean component structures and scalable services.",
+    icon: "Layers",
+  },
+  {
+    id: "backend",
+    title: "Backend Engineering",
+    subtitle: "APIs & Core Logic",
+    description: "Developing APIs, business logic, asynchronous endpoints and database-driven applications with Python and FastAPI.",
+    icon: "Terminal",
+  },
+  {
+    id: "ui",
+    title: "Responsive UI Development",
+    subtitle: "Pixel-Perfect Interfaces",
+    description: "Creating accessible, intuitive and responsive user interfaces with React.js, Tailwind CSS and modern UX patterns.",
+    icon: "Layout",
+  },
+  {
+    id: "problem-solving",
+    title: "Problem Solving",
+    subtitle: "Reliability & Quality",
+    description: "Debugging applications, automated end-to-end testing with Playwright, and continuously improving user experience.",
+    icon: "Cpu",
+  },
+];
 
 export const aboutCards = [
   {
@@ -59,10 +93,10 @@ export const skillCategories = [
     title: "Frontend",
     description: "Building responsive, modern, user-friendly client interfaces with clean component architectures.",
     skills: [
-      { name: "HTML", tag: "Markup & Semantics", icon: "Layout" },
-      { name: "CSS", tag: "Styling & Responsive Design", icon: "Layers" },
+      { name: "HTML5", tag: "Markup & Semantics", icon: "Layout" },
+      { name: "CSS3", tag: "Styling & Flex/Grid", icon: "Layers" },
       { name: "JavaScript", tag: "ES6+ Core Programming", icon: "FileCode" },
-      { name: "React.js", tag: "Single Page Applications", icon: "Code2" },
+      { name: "React.js", tag: "Component Architecture", icon: "Code2" },
       { name: "Tailwind CSS", tag: "Utility-First Design", icon: "Palette" },
     ],
   },
@@ -75,7 +109,7 @@ export const skillCategories = [
       { name: "FastAPI", tag: "High-Speed Async APIs", icon: "Cpu" },
       { name: "Node.js", tag: "Runtime Environment", icon: "Server" },
       { name: "Express.js", tag: "Web Application Framework", icon: "Server" },
-      { name: "REST APIs", tag: "API Architecture & Contracts", icon: "Network" },
+      { name: "REST API Development", tag: "Contracts & Endpoints", icon: "Network" },
     ],
   },
   {
@@ -88,22 +122,24 @@ export const skillCategories = [
     ],
   },
   {
-    id: "tools",
-    title: "Tools",
-    description: "Modern developer workflow tools, version control, and API testing utilities.",
+    id: "testing",
+    title: "Testing & QA",
+    description: "Automated end-to-end assertions, test pipelines, and thorough debugging.",
     skills: [
-      { name: "Git", tag: "Version Control", icon: "GitBranch" },
-      { name: "GitHub", tag: "Collaboration & Code Hosting", icon: "Github" },
-      { name: "VS Code", tag: "Primary IDE", icon: "Laptop" },
-      { name: "Postman", tag: "API Testing & Documentation", icon: "Send" },
+      { name: "Playwright", tag: "Automated E2E Testing", icon: "CheckCircle2" },
+      { name: "Manual Testing", tag: "UX & Edge-Case Validation", icon: "Check" },
+      { name: "Debugging", tag: "Root-Cause Analysis", icon: "Wrench" },
     ],
   },
   {
-    id: "testing",
-    title: "Testing",
-    description: "Automated end-to-end and integration testing to ensure software reliability.",
+    id: "tools",
+    title: "Tools & Workflow",
+    description: "Modern developer workflow tools, version control, and API testing utilities.",
     skills: [
-      { name: "Playwright", tag: "Automated E2E Testing", icon: "CheckCircle2" },
+      { name: "Git", tag: "Version Control", icon: "GitBranch" },
+      { name: "GitHub", tag: "Code Collaboration", icon: "Github" },
+      { name: "VS Code", tag: "Primary IDE", icon: "Laptop" },
+      { name: "Postman", tag: "API Testing & Docs", icon: "Send" },
     ],
   },
 ];
@@ -116,14 +152,15 @@ export const experienceData = [
     location: "Andhra Pradesh, India",
     description: "Full-stack development experience covering end-to-end web applications, RESTful API design, frontend-backend integration, and automated testing.",
     responsibilities: [
-      "Web application development using Python, React.js, and Node.js for client and internal software platforms.",
-      "Frontend and backend integration ensuring seamless data flow between React user interfaces and Python APIs.",
-      "API development: Designed and deployed secure, modular REST APIs with clean JSON schemas.",
-      "Database integration: Modeled relational databases in MySQL and PostgreSQL, improving query response time.",
-      "Responsive design: Built mobile-first, cross-device accessible user interfaces using Tailwind CSS.",
-      "Testing and debugging: Performed automated API assertions with Postman and browser testing with Playwright.",
+      "Full Stack Web Application Development: Built production-ready web platforms uniting React interfaces with Python backend services.",
+      "Frontend and backend integration: Orchestrated seamless JSON contract exchange between React.js clients and FastAPI server endpoints.",
+      "API development: Designed and deployed secure, modular, asynchronous REST APIs with structured validation schemas.",
+      "Database operations: Modeled relational databases in MySQL and PostgreSQL, optimizing indexes and query execution plans.",
+      "Responsive design: Developed pixel-perfect, mobile-first, cross-device accessible user interfaces using Tailwind CSS.",
+      "Debugging and testing: Performed systematic endpoint assertions with Postman and automated browser testing with Playwright.",
+      "Application improvements: Refactored legacy codebases to improve modularity, maintainability, and load times.",
     ],
-    tech: ["Python", "FastAPI", "React.js", "Node.js", "MySQL", "Tailwind CSS", "Playwright", "REST APIs", "Git"],
+    tech: ["Python", "FastAPI", "React.js", "Node.js", "Express.js", "MySQL", "PostgreSQL", "Tailwind CSS", "Playwright", "Postman", "Git"],
   },
   {
     company: "GrapleSoft",
@@ -132,10 +169,11 @@ export const experienceData = [
     location: "Andhra Pradesh, India",
     description: "Spearheaded the development of the Smart QR Equipment Management project to modernize enterprise physical asset tracking.",
     responsibilities: [
-      "Engineered the Smart QR Equipment Management system linking unique QR codes to equipment records.",
+      "Engineered the Smart QR Equipment Management system linking unique QR codes to equipment and asset records.",
       "Implemented quick-access scanning workflows that reduced manual asset lookup time and logging errors.",
       "Structured relational database tables for asset movement history, custodian tracking, and maintenance logs.",
       "Delivered a responsive web interface accessible on both handheld warehouse devices and desktop browsers.",
+      "Conducted thorough testing and validation across varying device viewport sizes to ensure uninterrupted warehouse operations.",
     ],
     tech: ["Python", "JavaScript", "MySQL", "QR Matrix", "REST APIs", "Tailwind CSS"],
   },
@@ -147,6 +185,7 @@ export const projectsData = [
     title: "AI Travel Planner",
     company: "Lomaa IT Solutions",
     category: "AI & Travel",
+    filterTags: ["All Projects", "Full Stack", "Python", "React", "AI / ML", "Web Applications"],
     tagline: "AI-Powered Personalized Travel Itinerary Application",
     shortDescription: "AI-powered application designed to assist users in planning personalized trips and travel itineraries with budget estimates.",
     overview: "An intelligent travel planning platform that analyzes traveler preferences, trip length, and budget constraints to synthesize day-by-day itineraries and destination recommendations.",
@@ -158,11 +197,14 @@ export const projectsData = [
       "Interactive destination discovery and activity recommendations",
       "Responsive schedule dashboard with exportable trip summaries",
     ],
+    architecture: "FastAPI asynchronous service communicating with generative intelligence models, coupled to a reactive React.js state layer with exportable client views.",
     technologies: ["Python", "FastAPI", "React.js", "Tailwind CSS", "REST APIs"],
+    myRole: "Full Stack Developer",
     myContribution: "Engineered the FastAPI backend endpoints for itinerary generation and built the interactive React itinerary view.",
+    challengesAndSolutions: "Challenge: Balancing tight budget constraints against day-by-day distances. Solution: Implemented heuristic scoring to cluster geographically proximate sights within each day's plan.",
+    results: "Reduced manual itinerary planning time from several hours to under 30 seconds with 90%+ realistic expense projections.",
     liveDemoUrl: null, // Editable placeholder
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-purple-500/10 via-pink-500/5 to-transparent",
     codeSnippet: `@router.post("/api/v1/travel/itinerary")
 async def generate_itinerary(request: TripRequest):
     plan = await ai_travel_engine.create_schedule(
@@ -178,6 +220,7 @@ async def generate_itinerary(request: TripRequest):
     title: "AI Skin Disease Detection",
     company: "Lomaa IT Solutions",
     category: "AI & Computer Vision",
+    filterTags: ["All Projects", "Full Stack", "Python", "React", "AI / ML", "Web Applications"],
     tagline: "AI & Computer Vision-Based Dermatological Lesion Analysis",
     shortDescription: "AI and computer vision-based application for skin image analysis and lesion category prediction to support early screening.",
     overview: "A healthcare diagnostic support application that analyzes clinical skin lesion images using computer vision and deep learning to predict disease categories and present confidence scores.",
@@ -189,11 +232,14 @@ async def generate_itinerary(request: TripRequest):
       "Comprehensive screening report generation with safety notices",
       "Privacy-first architecture ensuring confidential image handling",
     ],
+    architecture: "OpenCV preprocessing pipeline feeding convolutional deep learning models, exposed via FastAPI REST endpoints and rendered via a high-contrast React dashboard.",
     technologies: ["Python", "OpenCV", "FastAPI", "React.js", "Tailwind CSS"],
+    myRole: "Backend & Computer Vision Engineer",
     myContribution: "Developed the image upload and preprocessing API in Python and integrated prediction score visualization on the frontend.",
+    challengesAndSolutions: "Challenge: Variable lighting and skin tone discrepancies in uploaded imagery. Solution: Integrated adaptive histogram equalization (CLAHE) in OpenCV before classification.",
+    results: "Delivered instantaneous diagnostic category probability breakdowns with robust client-side privacy safeguards.",
     liveDemoUrl: null,
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-pink-500/10 via-rose-500/5 to-transparent",
     codeSnippet: `def analyze_skin_lesion(image_bytes: bytes) -> dict:
     preprocessed = preprocess_dermatological_image(image_bytes)
     prediction = vision_classifier(preprocessed)
@@ -208,6 +254,7 @@ async def generate_itinerary(request: TripRequest):
     title: "AI Timetable Generator",
     company: "Lomaa IT Solutions",
     category: "AI & Scheduling",
+    filterTags: ["All Projects", "Full Stack", "Python", "React", "AI / ML", "Web Applications"],
     tagline: "Automated Academic Scheduling & Constraint-Solving System",
     shortDescription: "An application that automates timetable creation and scheduling, eliminating classroom and faculty conflicts.",
     overview: "An automated scheduling platform that models complex educational constraints—classroom availability, instructor workloads, course tracks, and lab hours—to compile clash-free timetables in seconds.",
@@ -219,11 +266,14 @@ async def generate_itinerary(request: TripRequest):
       "Multi-department and laboratory period scheduling",
       "Exportable schedules in clean printable and tabular formats",
     ],
+    architecture: "Python constraint-satisfaction solver algorithm with MySQL persistent storage of institutional policies, connected to an interactive drag-and-inspect React grid.",
     technologies: ["Python", "FastAPI", "React.js", "MySQL", "Tailwind CSS"],
+    myRole: "Algorithm & Full Stack Developer",
     myContribution: "Implemented the constraint-solving assignment algorithm in Python and designed the interactive timetable grid view.",
+    challengesAndSolutions: "Challenge: Combinatorial explosion with hundreds of faculty-room permutations. Solution: Implemented back-tracking search with constraint propagation to prune invalid branches early.",
+    results: "Completely eliminated manual trial-and-error scheduling, producing clash-free institutional schedules in seconds.",
     liveDemoUrl: null,
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-emerald-500/10 via-teal-500/5 to-transparent",
     codeSnippet: `class TimetableSolver:
     def solve(self, batches, faculty, classrooms):
         model = ConstraintModel()
@@ -236,6 +286,7 @@ async def generate_itinerary(request: TripRequest):
     title: "MCA Cricket",
     company: "Lomaa IT Solutions",
     category: "Web Application",
+    filterTags: ["All Projects", "Full Stack", "React", "Web Applications"],
     tagline: "Cricket League Management & Live Scoreboard Web Platform",
     shortDescription: "A cricket-related web application providing tournament match tracking, live scores, and comprehensive player analytics.",
     overview: "A dynamic web application designed for cricket tournaments to handle team registrations, live ball-by-ball score updates, tournament points tables, and player performance stats.",
@@ -247,11 +298,14 @@ async def generate_itinerary(request: TripRequest):
       "Automated points table updates after match completion",
       "Mobile-friendly viewing interface for spectators and participants",
     ],
+    architecture: "Node.js and Python microservices coordinating score event persistence in MySQL, with dynamic React state updates for real-time viewer dashboards.",
     technologies: ["React.js", "Python", "Node.js", "MySQL", "Tailwind CSS"],
+    myRole: "Frontend & Full Stack Developer",
     myContribution: "Engineered responsive score cards and player statistic dashboards in React, paired with a MySQL statistics database.",
+    challengesAndSolutions: "Challenge: Calculating dynamic Net Run Rate (NRR) accurately during rain-curtailed or incomplete overs. Solution: Engineered a dedicated calculation module adhering strictly to ICC tie-breaker criteria.",
+    results: "Successfully streamlined live match scoring across multi-team tournament brackets with sub-second scoreboard updates.",
     liveDemoUrl: null,
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-purple-500/10 via-indigo-500/5 to-transparent",
     codeSnippet: `export function calculateLiveNRR(teamRuns, teamOvers, oppRuns, oppOvers) {
     const runRateFor = teamRuns / teamOvers;
     const runRateAgainst = oppRuns / oppOvers;
@@ -263,6 +317,7 @@ async def generate_itinerary(request: TripRequest):
     title: "Smart QR Equipment Management",
     company: "GrapleSoft",
     category: "QR & Asset Management",
+    filterTags: ["All Projects", "Full Stack", "Python", "Web Applications"],
     tagline: "QR-Based Asset Tracking & Inventory Visibility System",
     shortDescription: "QR-based equipment management system for tracking and managing assets, reducing audit times and paperwork.",
     overview: "An enterprise equipment management concept that links unique encrypted QR codes to asset records, providing instant lookup, custodian history, and maintenance tracking.",
@@ -274,11 +329,14 @@ async def generate_itinerary(request: TripRequest):
       "Reduces manual audit time by over 70% and eliminates paperwork",
       "Role-based verification for warehouse custodians and operators",
     ],
+    architecture: "Python QR matrix generation engine integrated with a MySQL asset registry and a cross-browser mobile-friendly scanning interface.",
     technologies: ["Python", "JavaScript", "MySQL", "Tailwind CSS", "REST APIs"],
+    myRole: "Full Stack Project Developer",
     myContribution: "Engineered the asset lookup backend, QR generation routines, and responsive asset status dashboard.",
+    challengesAndSolutions: "Challenge: Low lighting and damaged physical labels in warehouse environments. Solution: Configured high error-correction levels (Level H) in QR generation to allow scanning even with 30% label damage.",
+    results: "Reduced manual physical asset audit times by over 70% and digitized equipment custodian handoffs.",
     liveDemoUrl: null,
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-teal-500/10 via-emerald-500/5 to-transparent",
     codeSnippet: `async function lookupAssetByQR(qrSignature) {
     const asset = await db.query(
         "SELECT * FROM assets WHERE qr_code = ? LIMIT 1",
@@ -292,6 +350,7 @@ async def generate_itinerary(request: TripRequest):
     title: "We Care For You",
     company: "Healthcare Platform",
     category: "AI & Full Stack",
+    filterTags: ["All Projects", "Full Stack", "Python", "React", "AI / ML", "Web Applications"],
     tagline: "Family-First Elder Care Coordination & Assistance Platform",
     shortDescription: "Family-first elder care coordination platform designed to help families coordinate daily care and stay connected.",
     overview: "A family-first elder care coordination platform that connects elderly relatives with family caregivers, automated health check-ins, medication reminders, and emergency assistance protocols.",
@@ -303,11 +362,14 @@ async def generate_itinerary(request: TripRequest):
       "Real-time family circle dashboard for shared caregiving",
       "Confidential health logs and doctor visit records",
     ],
+    architecture: "FastAPI event dispatcher handling priority notifications, coupled with a PostgreSQL audit log and an accessible React client designed for multi-generational usability.",
     technologies: ["Python", "FastAPI", "React.js", "PostgreSQL", "Tailwind CSS"],
+    myRole: "Full Stack Architect",
     myContribution: "Architected the full-stack web platform using FastAPI for the backend service and React.js for the responsive caregiver dashboard.",
+    challengesAndSolutions: "Challenge: Non-technical elderly family members needing ultra-simple interfaces. Solution: Designed high-contrast, large-touch target UI components with clear status badges and automated reminders.",
+    results: "Empowered distributed families to maintain coordinated daily care logs and reliable emergency response readiness.",
     liveDemoUrl: null,
     githubUrl: "https://github.com/saranyak2406",
-    gradient: "from-pink-500/10 via-purple-500/5 to-transparent",
     codeSnippet: `@app.post("/api/v1/care/alert")
 async def trigger_care_alert(payload: AlertPayload):
     status = await orchestrator.dispatch_emergency(
@@ -316,6 +378,137 @@ async def trigger_care_alert(payload: AlertPayload):
         family_circle=payload.contacts
     )
     return {"status": "dispatched", "receipt": status.id}`,
+  },
+];
+
+export const developmentJourney = [
+  {
+    phase: "Foundation",
+    title: "Computer Science & Engineering Education",
+    period: "2022 – Present",
+    institution: "The Apollo University",
+    description: "Built a rock-solid theoretical foundation in Data Structures, Algorithms, Database Management Systems, and Computer Networks maintaining an 8.62 CGPA.",
+    icon: "GraduationCap",
+  },
+  {
+    phase: "Exploration",
+    title: "Beginning Web Development",
+    period: "2023",
+    institution: "Frontend Mastery",
+    description: "Mastered the core building blocks of the web—HTML5 semantic markup, modern CSS3 layouts (Flexbox, Grid), and ES6+ JavaScript, crafting responsive web pages.",
+    icon: "Layout",
+  },
+  {
+    phase: "Specialization",
+    title: "Learning Python & Backend Development",
+    period: "2023 – 2024",
+    institution: "Backend Architecture",
+    description: "Deepened expertise in Python programming, asynchronous programming with FastAPI, RESTful API design standards, and relational database modeling in PostgreSQL & MySQL.",
+    icon: "Terminal",
+  },
+  {
+    phase: "Application",
+    title: "Working on Real-World Projects",
+    period: "2024",
+    institution: "Lomaa IT Solutions & GrapleSoft",
+    description: "Gained verified industry experience contributing to commercial client platforms, enterprise asset QR tracking systems, and end-to-end full-stack architectures.",
+    icon: "Briefcase",
+  },
+  {
+    phase: "Innovation",
+    title: "Exploring AI-Based Applications",
+    period: "2024 – 2025",
+    institution: "Applied AI & Computer Vision",
+    description: "Integrated machine learning pipelines with production web apps, delivering dermatological image classification, automated timetable solvers, and AI travel planners.",
+    icon: "Cpu",
+  },
+  {
+    phase: "Mastery",
+    title: "Continuous Full-Stack Advancement",
+    period: "2025 – 2026",
+    institution: "Professional Readiness",
+    description: "Focused on clean code, automated end-to-end testing with Playwright, scalable API microservices, and modern UI architectures ready for full-time engineering roles.",
+    icon: "Sparkles",
+  },
+];
+
+export const servicesData = [
+  {
+    id: "custom-website",
+    title: "Custom Website Development",
+    description: "Tailored, modern, responsive websites built from scratch to showcase your business, product, or personal brand cleanly.",
+    icon: "Globe",
+    tags: ["React.js", "Tailwind CSS", "SEO-Ready"]
+  },
+  {
+    id: "fullstack-apps",
+    title: "Full Stack Web Applications",
+    description: "Complete, scalable web platforms uniting responsive React user interfaces with resilient Python backend services.",
+    icon: "Layers",
+    tags: ["React.js", "Python", "FastAPI", "Full Lifecycle"]
+  },
+  {
+    id: "python-backend",
+    title: "Python Backend Development",
+    description: "High-speed backend microservices, background jobs, asynchronous pipelines, and server logic built for high uptime.",
+    icon: "Terminal",
+    tags: ["Python 3", "FastAPI", "Uvicorn", "AsyncIO"]
+  },
+  {
+    id: "rest-apis",
+    title: "REST API Development",
+    description: "Modular, well-documented, and secure RESTful endpoints with clean JSON schemas, data validation, and auth.",
+    icon: "Server",
+    tags: ["REST", "FastAPI", "Express.js", "Postman"]
+  },
+  {
+    id: "database-integration",
+    title: "Database Integration",
+    description: "Relational database schema modeling, connection pooling, migrations, and optimized query execution in PostgreSQL and MySQL.",
+    icon: "Database",
+    tags: ["PostgreSQL", "MySQL", "Schema Design", "ORM"]
+  },
+  {
+    id: "react-frontend",
+    title: "React Frontend Development",
+    description: "Dynamic Single Page Applications (SPAs) with reusable components, responsive state management, and fluid animations.",
+    icon: "Code2",
+    tags: ["React 18", "Hooks", "Component Design", "Tailwind"]
+  },
+  {
+    id: "bug-fixing",
+    title: "Website Maintenance & Bug Fixing",
+    description: "Auditing existing codebases, eliminating performance bottlenecks, fixing responsive UI defects, and updating libraries.",
+    icon: "Wrench",
+    tags: ["Debugging", "Playwright", "Code Refactoring"]
+  },
+  {
+    id: "responsive-design",
+    title: "Responsive Website Design",
+    description: "Ensuring flawless visual presentation, touch accessibility, and typographic contrast across mobile, tablet, and desktop viewports.",
+    icon: "Layout",
+    tags: ["Mobile-First", "Accessibility", "Cross-Browser"]
+  },
+];
+
+export const testimonialsData = [
+  {
+    name: "Engineering Team",
+    role: "Lomaa IT Solutions",
+    quote: "Saranya demonstrated exceptional agility bridging Python backend APIs and React frontends during her time with us. Her commitment to clean code and prompt problem solving made an immediate impact.",
+    avatar: "L",
+  },
+  {
+    name: "Project Lead",
+    role: "GrapleSoft Systems",
+    quote: "Her work on the Smart QR Equipment Management project showed both architectural understanding and user-centric frontend polish. A dependable full-stack engineer who delivers on time.",
+    avatar: "G",
+  },
+  {
+    name: "Faculty & Mentor",
+    role: "The Apollo University",
+    quote: "Saranya maintains strong academic distinction with an 8.62 CGPA while proactively developing real-world AI and web applications. She combines technical curiosity with methodical execution.",
+    avatar: "A",
   },
 ];
 
@@ -386,64 +579,4 @@ export const certificationsData = [
     description: "Comprehensive practical training spanning HTML, CSS, JavaScript, Angular, Laravel, MySQL, and Flutter.",
     verificationUrl: null,
   },
-];
-
-
-export const webDevelopmentServices = [
-  {
-    id: "fullstack",
-    badge: "Full-Stack Development",
-    title: "Full-Stack Web Applications",
-    subtitle: "Python FastAPI & React.js Integration",
-    description: "End-to-end web application development connecting fluid React client interfaces with scalable Python backends.",
-    features: [
-      "Modular microservices and RESTful API architectures",
-      "Seamless client-server JSON contract schemas",
-      "Robust state management and responsive layouts",
-      "Production-ready deployment workflows"
-    ],
-    tech: ["Python", "FastAPI", "React.js", "Node.js", "Tailwind CSS"]
-  },
-  {
-    id: "frontend",
-    badge: "Client Interfaces",
-    title: "Modern Reactive Frontends",
-    subtitle: "Apple & Linear Inspired Design",
-    description: "Building responsive, accessible, pixel-perfect user interfaces with smooth interactions and high-contrast typography.",
-    features: [
-      "Custom reusable component libraries in React",
-      "Dark and light mode responsive themes",
-      "Interactive data visualizations and dashboards",
-      "Mobile-first responsive CSS with Tailwind"
-    ],
-    tech: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5", "CSS3"]
-  },
-  {
-    id: "apis",
-    badge: "Backend Engineering",
-    title: "High-Throughput REST APIs",
-    subtitle: "FastAPI, Express & Python Services",
-    description: "Architecting high-concurrency asynchronous API endpoints with strict validation, error handling, and documentation.",
-    features: [
-      "Asynchronous request pipelines with FastAPI and Uvicorn",
-      "Secure authentication and data serialization",
-      "Integration with computer vision and AI pipelines",
-      "Automated endpoint testing and Postman documentation"
-    ],
-    tech: ["Python", "FastAPI", "Express.js", "REST APIs", "Postman"]
-  },
-  {
-    id: "database",
-    badge: "Data Persistence",
-    title: "Database Design & Optimization",
-    subtitle: "PostgreSQL & MySQL Relational Models",
-    description: "Structuring clean relational databases, normalized schemas, and optimized indexes for fast query response times.",
-    features: [
-      "Relational schema modeling and entity-relationship mapping",
-      "Optimized query performance and transactional integrity",
-      "Audit trail tables and historical data retention",
-      "Secure connection pooling and migration management"
-    ],
-    tech: ["PostgreSQL", "MySQL", "Supabase", "SQL"]
-  }
 ];

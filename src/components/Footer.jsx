@@ -22,6 +22,7 @@ export default function Footer() {
     { name: 'Projects', href: '#projects' },
     { name: 'Education', href: '#education' },
     { name: 'Resume', href: '#resume' },
+    { name: 'Services', href: '#services' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -33,7 +34,7 @@ export default function Footer() {
           
           {/* Brand Logo & Name */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-lavender-500 flex items-center justify-center text-zinc-950 font-extrabold text-sm shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-lavender-500 via-pastelPink-500 to-emerald-400 flex items-center justify-center text-zinc-950 font-extrabold text-sm shadow-md">
               {personalInfo.initials}
             </div>
             <div>
