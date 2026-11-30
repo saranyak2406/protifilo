@@ -18,7 +18,9 @@ import {
   MapPin,
   Calendar,
   Briefcase,
-  Send
+  Send,
+  User,
+  CheckCircle2
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -128,7 +130,7 @@ export function ModernInterface({ engineer }) {
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
             
-            {/* Small Availability Label */}
+            {/* Small Availability Label from Prompt */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium backdrop-blur-md shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -236,10 +238,52 @@ export function ModernInterface({ engineer }) {
 
           </div>
 
-          {/* Right Column: Professional Visual & Interactive Developer Terminal */}
-          <div className="lg:col-span-6 relative">
+          {/* Right Column: Professional Profile Photo Placeholder & Interactive Developer Terminal */}
+          <div className="lg:col-span-6 space-y-4">
             
-            {/* Window Container */}
+            {/* Professional Profile Photo Placeholder Card */}
+            <div className="p-4 sm:p-5 rounded-3xl bg-white/90 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-lg flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                {/* Photo / Avatar Placeholder with Gradient Ring */}
+                <div className="relative">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-lavender-500 via-pastelPink-400 to-emerald-400 p-[2px] shadow-md">
+                    <div className="w-full h-full bg-white dark:bg-zinc-950 rounded-[14px] flex items-center justify-center">
+                      <span className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-lavender-600 to-pastelPink-500 bg-clip-text text-transparent">
+                        KS
+                      </span>
+                    </div>
+                  </div>
+                  <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-zinc-950 shadow-sm" title="Online & Available"></span>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+                      {personalInfo.name}
+                    </h2>
+                    <CheckCircle2 size={16} className="text-emerald-500" />
+                  </div>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                    Full Stack Python Developer
+                  </p>
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                    1 Year Exp &bull; Lomaa IT Solutions Alum
+                  </p>
+                </div>
+              </div>
+
+              {/* Verified Badge */}
+              <div className="hidden sm:flex flex-col items-end text-right">
+                <span className="px-2.5 py-1 rounded-full bg-lavender-500/10 text-lavender-600 dark:text-lavender-400 text-xs font-mono font-medium border border-lavender-500/20">
+                  Verified Engineer
+                </span>
+                <span className="text-[11px] text-zinc-400 font-mono mt-1">
+                  B.Tech CSE &bull; 8.62 CGPA
+                </span>
+              </div>
+            </div>
+
+            {/* Interactive Terminal Window */}
             <div className="relative rounded-3xl bg-zinc-900 dark:bg-zinc-950/95 backdrop-blur-2xl border border-zinc-700/80 dark:border-zinc-800 shadow-2xl overflow-hidden group">
               
               {/* Traffic Lights / Header Bar */}
@@ -287,7 +331,7 @@ export function ModernInterface({ engineer }) {
               </div>
 
               {/* Code Area */}
-              <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto min-h-[220px]">
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto min-h-[200px]">
                 <pre className="text-zinc-300 leading-relaxed">
                   <code>{codeSnippets[activeTab]}</code>
                 </pre>
@@ -321,27 +365,6 @@ export function ModernInterface({ engineer }) {
                 ))}
               </div>
 
-            </div>
-
-            {/* Floating Glassmorphic Badges */}
-            <div className="absolute -bottom-5 -left-3 sm:left-4 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-xl flex items-center gap-3 hidden sm:flex">
-              <div className="w-9 h-9 rounded-xl bg-lavender-500/20 text-lavender-600 dark:text-lavender-400 flex items-center justify-center font-bold">
-                <Cpu size={18} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-white">Full-Stack Python &amp; React</p>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400">FastAPI, Microservices &amp; Modern UI</p>
-              </div>
-            </div>
-
-            <div className="absolute -top-5 -right-2 sm:right-4 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-xl flex items-center gap-3 hidden sm:flex">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
-                <ShieldCheck size={18} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-white">1 Year Verified Experience</p>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Lomaa IT Solutions &amp; GrapleSoft</p>
-              </div>
             </div>
 
           </div>
