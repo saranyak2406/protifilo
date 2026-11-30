@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import RecruiterQuickViewSection from './components/RecruiterQuickViewSection';
 import ValueProposition from './components/ValueProposition';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -76,7 +77,14 @@ export default function App() {
         {/* 1. Hero Section – Strong First Impression */}
         <Hero onOpenMeetingModal={() => setIsMeetingModalOpen(true)} />
 
-        {/* 2. Professional Value Proposition – Core Engineering Pillars */}
+        {/* 2. Recruiter Quick-View Dashboard – High-Density Executive Snapshot */}
+        <RecruiterQuickViewSection 
+          onOpenRecruiterModal={() => setIsRecruiterModalOpen(true)}
+          onOpenResumeModal={() => setIsResumeModalOpen(true)}
+          onOpenMeetingModal={() => setIsMeetingModalOpen(true)}
+        />
+
+        {/* 3. Professional Value Proposition – Core Engineering Pillars */}
         <ValueProposition />
 
         {/* 3. About Me – Background & Philosophy */}

@@ -67,6 +67,7 @@ export default function Projects() {
     const matchesFilter = selectedFilter === 'All Projects' || (p.filterTags && p.filterTags.includes(selectedFilter));
     const matchesSearch = 
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.alternateTitle && p.alternateTitle.toLowerCase().includes(searchQuery.toLowerCase())) ||
       p.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesFilter && matchesSearch;

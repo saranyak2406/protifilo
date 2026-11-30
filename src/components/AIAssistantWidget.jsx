@@ -13,45 +13,59 @@ import {
   Briefcase,
   GraduationCap
 } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, recruiterSummary, projectsData } from '../data/portfolioData';
 import { trackEvent } from '../utils/analytics';
 
 const SUGGESTIONS = [
-  "What is Saranya's tech stack?",
-  "Tell me about her Python experience",
-  "Which projects has she built?",
-  "How can I interview or hire her?"
+  "What technologies does Saranya work with?",
+  "Explain her AI projects",
+  "What backend technologies does she use?",
+  "Is she available for freelance work?",
+  "How can I contact her?",
+  "Show me her GitHub projects"
 ];
 
-// Knowledge base processor
+// Knowledge base processor - strictly verified information
 function answerQuery(query) {
   const q = query.toLowerCase();
 
-  if (q.includes('stack') || q.includes('skill') || q.includes('technolog')) {
-    return "Saranya's core tech stack spans **Python** and **FastAPI** for asynchronous backends, **React.js** and **Tailwind CSS** for modern frontends, and **PostgreSQL** & **MySQL** for relational databases. She also has automated testing expertise in **Playwright** and **Postman**.";
+  if (q.includes('ai project') || q.includes('machine learning') || q.includes('vision') || q.includes('opencv')) {
+    return "Saranya has engineered three prominent AI-driven platforms:\\n\\n1. **AI Travel Planner**: Generates personalized day-by-day itineraries with optimal geo-sequencing, packing recommendations, and budget optimization via a FastAPI Python backend.\\n2. **AI Skin Disease Detection**: Computer vision pipeline applying OpenCV preprocessing, adaptive histogram equalization (CLAHE), and a CNN model for non-invasive dermatological lesion screening.\\n3. **AI Timetable Generator**: Constraint-satisfaction algorithm with backtracking search that automatically schedules university batches, professors, and classrooms with zero collisions.";
   }
 
-  if (q.includes('python') || q.includes('backend') || q.includes('api')) {
-    return "Saranya has 1 year of verified software engineering experience building full-stack web platforms and high-speed RESTful microservices with Python and FastAPI at **Lomaa IT Solutions** and **GrapleSoft**. She focuses on asynchronous non-blocking I/O, Pydantic validation schemas, and database query optimization.";
+  if (q.includes('backend') || q.includes('fastapi') || q.includes('api') || q.includes('server')) {
+    return "Saranya's primary backend technologies are **Python** and **FastAPI** for high-throughput asynchronous REST microservices. She also builds services with **Node.js** & **Express.js**, structures schemas in **PostgreSQL** & **MySQL**, and validates contracts with **Postman** and **Playwright**.";
+  }
+
+  if (q.includes('freelance') || q.includes('contract') || q.includes('services')) {
+    return "Yes, Saranya is open to select freelance and contract development projects! Her services include turnkey web application development, custom Python automation & scraping systems, REST API architectures, and frontend modernization using React and Tailwind CSS. You can schedule a meeting or submit an inquiry directly through this site.";
+  }
+
+  if (q.includes('github') || q.includes('repo') || q.includes('open source')) {
+    return `Saranya's GitHub profile is **@saranyak2406** (${personalInfo.github}). It features open-source repositories including her portfolio platform, AI Timetable Generator, AI Skin Disease Detection, and MCA Cricket Scoreboard. You can also inspect the live GitHub section on this site.`;
+  }
+
+  if (q.includes('technolog') || q.includes('stack') || q.includes('skill')) {
+    return "Saranya's verified technology stack includes:\\n• **Frontend**: React.js, Tailwind CSS, JavaScript (ES6+), HTML5, CSS3\\n• **Backend**: Python, FastAPI, Node.js, Express.js, REST API Development\\n• **Databases**: PostgreSQL, MySQL\\n• **Testing & QA**: Playwright automated E2E testing, Manual Testing, Debugging\\n• **Tools**: Git, GitHub, VS Code, Postman";
   }
 
   if (q.includes('project') || q.includes('work') || q.includes('case stud')) {
-    return "Saranya has engineered 6 key real-world systems:\\n1. **AI Travel Planner** (Python, FastAPI, React)\\n2. **AI Skin Disease Detection** (OpenCV, CNN inference)\\n3. **AI Timetable Generator** (Constraint-satisfaction algorithm)\\n4. **MCA Cricket** (Live scoreboard & analytics)\\n5. **Smart QR Equipment Management** (Enterprise asset tracking at GrapleSoft)\\n6. **Manchipanulu Seva** (Community social welfare platform)";
+    return "Saranya has engineered 6 real-world systems:\\n1. **AI Travel Planner** (Python, FastAPI, React)\\n2. **AI Skin Disease Detection** (OpenCV, CNN inference)\\n3. **AI Timetable Generator** (Constraint-satisfaction algorithm)\\n4. **MCA Cricket** (Live tournament scoring & analytics)\\n5. **Smart QR Equipment Management** (Enterprise asset tracking at GrapleSoft)\\n6. **Manchipanulu Seva** (Community social welfare platform)";
   }
 
-  if (q.includes('hire') || q.includes('interview') || q.includes('contact') || q.includes('email') || q.includes('meet')) {
-    return `You can reach Saranya directly via email at **${personalInfo.email}** or connect on **LinkedIn**. She is actively open to Full-Time opportunities (Full Stack Python Developer, Backend Developer, REST API Engineer) and freelance product builds. You can also use the "Schedule Interview" button on this site to book a direct meeting!`;
+  if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('interview') || q.includes('reach')) {
+    return `You can reach Saranya directly via email at **${personalInfo.email}** or phone at **${personalInfo.phone}**. You can also connect with her on **LinkedIn** (${personalInfo.linkedin}). She is available immediately for Full-Time software engineering roles and freelance projects!`;
   }
 
   if (q.includes('education') || q.includes('college') || q.includes('degree') || q.includes('cgpa')) {
-    return "Saranya is graduating with a **B.Tech in Computer Science and Engineering** (Class of 2026) from **The Apollo University**, maintaining a **8.62 CGPA**.";
+    return `Saranya is completing her **B.Tech in Computer Science and Engineering** (Class of 2026) at **The Apollo University**, maintaining an **8.62 CGPA**. She previously completed Intermediate with 96.5% and SSC with 98.6%.`;
   }
 
   if (q.includes('experience') || q.includes('company') || q.includes('intern') || q.includes('lomaa') || q.includes('graple')) {
-    return "Saranya has 1 year of verified industry experience:\\n• **Lomaa IT Solutions** (Full Stack Python Developer): Built production web apps with React & FastAPI, designed relational schemas, and ran Playwright test suites.\\n• **GrapleSoft** (Full Stack Project Developer): Engineered the Smart QR Equipment Management system for enterprise warehouse asset tracking.";
+    return "Saranya has 1 year of verified software engineering experience:\\n• **Lomaa IT Solutions** (Full Stack Python Developer): Engineered web applications with React.js & FastAPI, optimized relational databases in MySQL/PostgreSQL, and conducted Playwright test automation.\\n• **GrapleSoft** (Full Stack Project Developer): Developed the Smart QR Equipment Management platform for enterprise warehouse asset tracking.";
   }
 
-  return "Saranya is a Full Stack Python Developer with 1 year of industry experience (Lomaa IT Solutions & GrapleSoft) and a B.Tech in CSE (8.62 CGPA). Would you like to know more about her technical stack, real projects, or schedule an interview?";
+  return "I am Saranya's AI Portfolio Guide. I can answer questions about her Python & React skills, her 6 engineering projects, her verified work experience at Lomaa IT Solutions & GrapleSoft, or help you schedule an interview. How can I help you today?";
 }
 
 export default function AIAssistantWidget({ onOpenMeetingModal }) {
@@ -59,7 +73,7 @@ export default function AIAssistantWidget({ onOpenMeetingModal }) {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hi! I'm **Saranya's Portfolio Assistant**. Ask me anything about her Python skills, real-world projects, verified experience, or how to schedule an interview!"
+      text: "Hi! I'm **Saranya's AI Portfolio Guide**. Ask me anything about her skills, projects, verified experience, or how to contact and interview her!"
     }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -101,21 +115,21 @@ export default function AIAssistantWidget({ onOpenMeetingModal }) {
           <button
             onClick={handleToggle}
             className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold text-xs shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-zinc-700 dark:border-zinc-300"
-            aria-label="Open Saranya's Portfolio Assistant"
+            aria-label="Open Saranya's AI Portfolio Guide"
           >
             <div className="relative">
               <Bot size={18} className="text-emerald-400 dark:text-emerald-600" />
               <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
               <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500"></span>
             </div>
-            <span>Ask AI Assistant</span>
+            <span>Saranya's AI Guide</span>
           </button>
         )}
       </div>
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-[92vw] sm:w-[390px] h-[540px] max-h-[85vh] rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+        <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-[92vw] sm:w-[410px] h-[550px] max-h-[85vh] rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           
           {/* Header */}
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
@@ -125,11 +139,11 @@ export default function AIAssistantWidget({ onOpenMeetingModal }) {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-                  <span>Saranya's Assistant</span>
+                  <span>Saranya's AI Portfolio Guide</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 </h4>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
-                  Verified Portfolio Knowledge Base
+                  Verified Engineering Assistant
                 </p>
               </div>
             </div>
@@ -196,7 +210,7 @@ export default function AIAssistantWidget({ onOpenMeetingModal }) {
           >
             <input
               type="text"
-              placeholder="Ask anything about Saranya..."
+              placeholder="Ask about skills, AI projects, hiring..."
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               className="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-lavender-500"
@@ -215,4 +229,3 @@ export default function AIAssistantWidget({ onOpenMeetingModal }) {
     </>
   );
 }
-
